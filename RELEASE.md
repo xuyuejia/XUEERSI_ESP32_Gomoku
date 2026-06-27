@@ -1,92 +1,64 @@
-# GitHub Release 发布模板
+# GitHub Release — v1.0.0
 
-> 使用此模板发布新版本。将 `{VERSION}` 替换为实际版本号。
+> 首发版本：完整五子棋人机对弈，Pela AI + LVGL 9.2 图形界面。
 
 ---
 
 ## 版本信息
 
-- **版本号**：v{VERSION}
-- **发布日期**：YYYY-MM-DD
+- **版本号**：v1.0.0
+- **发布日期**：2026-06-27
 - **硬件平台**：ESP32-WROVER-B + ST7735 160×128
-- **固件文件名**：`gomoku-lvgl-v{VERSION}-esp32.bin`
+- **固件文件名**：`gomoku-lvgl-v1.0.0-esp32.bin`
 
 ---
 
 ## 更新日志
 
-### 新增
-- 
-
-### 修复
-- 
+### 首次发布
+- 🧠 Pela Alpha-Beta AI 引擎，5 级难度（搜索深度 2~16，超时 0.5~5s）
+- 🎨 LVGL 9.2 多屏图形界面（标题/设置/游戏/结果）
+- 🔊 LEDC PWM 蜂鸣器音效（落子/AI/胜/负/平/菜单）
+- 🎮 6 键实体按键操控（↑↓←→ A B），B 键短按/长按双功能
+- 📐 100×100 Canvas 棋盘，15×15 网格，5×5 红色闪烁光标
+- 🔔 10×10 RGB565 位图喇叭图标（白色开/灰色关+斜叉）
+- 🖥️ ST7735 横屏适配（LVGL 软件旋转，硬件不做旋转）
+- 📝 完整中文注释 + 开发文档 + 问题复盘
 
 ### 已知限制
-- ST7735 屏幕右侧有 1px 残留竖线（`gap=0` 的已知副作用，不影响使用）
-- 光标在棋盘边缘时可能部分遮挡（Canvas 边界裁剪）
+- ST7735 右侧 1px 残留竖线（gap=0 已知副作用，不影响使用）
+- 光标在棋盘边缘时可能部分裁剪
+- AI 最高难度（Level 5）搜索可达 5 秒
 
 ---
 
 ## 固件下载
 
-| 文件 | 说明 |
-|------|------|
-| [gomoku-lvgl-v{VERSION}-esp32.bin](./firmware/gomoku-lvgl-v{VERSION}-esp32.bin) | 完整固件（含 bootloader + 分区表 + 应用） |
+| 文件 | 说明 | 大小 |
+|------|------|------|
+| [gomoku-lvgl-v1.0.0-esp32.bin](./firmware/gomoku-lvgl-v1.0.0-esp32.bin) | 应用固件 | 528KB |
+| [bootloader.bin](./firmware/bootloader.bin) | Bootloader | 25KB |
+| [partition-table.bin](./firmware/partition-table.bin) | 分区表 | 3KB |
 
 ### 烧录命令
 
 ```bash
-# Linux / macOS
-esptool.py --chip esp32 -p /dev/ttyUSB0 -b 460800 write_flash \
-  0x1000 build/bootloader/bootloader.bin \
-  0x8000 build/partition_table/partition-table.bin \
-  0x10000 build/xrs_gomoku.bin
-
-# Windows (PowerShell)
-python -m esptool --chip esp32 -p COM14 -b 460800 write_flash `
-  0x1000 build/bootloader/bootloader.bin `
-  0x8000 build/partition_table/partition-table.bin `
-  0x10000 build/xrs_gomoku.bin
+# ESP32 (替换 COM 端口)
+python -m esptool --chip esp32 -p COM14 -b 460800 write_flash \
+  0x1000 firmware/bootloader.bin \
+  0x8000 firmware/partition-table.bin \
+  0x10000 firmware/gomoku-lvgl-v1.0.0-esp32.bin
 ```
-
-> 或使用项目自带脚本：`python flash.py`
 
 ---
 
 ## 从源码编译
 
 ```bash
-git clone https://github.com/{USER}/xrs_gomoku.git
-cd xrs_gomoku
+git clone https://github.com/xuyuejia/XUEERSI_ESP32_Gomoku.git
+cd XUEERSI_ESP32_Gomoku
 idf.py build
 idf.py -p /dev/ttyUSB0 flash
 ```
 
 详见 [README.md](./README.md)。
-
----
-
-## 文件清单
-
-```
-xrs_gomoku/
-├── main/               # 全部应用源码
-├── components/lvgl/    # LVGL 9.2 图形库
-├── pela_source/        # Pela AI 引擎原始参考
-├── tests/              # PC 端单元测试
-├── firmware/           # 预编译固件
-├── CMakeLists.txt      # 构建入口
-├── sdkconfig.defaults  # 默认 IDF 配置
-├── PLAN.md             # 开发计划
-├── DEVELOPMENT.md      # 开发复盘
-├── README.md           # 项目说明
-├── build.py            # 构建脚本
-├── flash.py            # 烧录脚本
-└── run_test.py         # 自动化测试
-```
-
----
-
-## 许可证
-
-GNU General Public License v3.0 — 详见 [LICENSE](./LICENSE)。
