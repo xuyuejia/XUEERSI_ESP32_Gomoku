@@ -1,0 +1,30 @@
+# ================================================================
+# ESP-IDF 项目 .gitignore
+# ================================================================
+
+# 构建输出 (不要上传编译产物)
+build/
+
+# SDK 配置文件 (sdkconfig 由 menuconfig 生成, 包含本地路径)
+sdkconfig
+sdkconfig.old
+
+# 依赖管理
+managed_components/
+dependencies.lock
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.espressif/
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
